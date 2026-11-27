@@ -1,49 +1,42 @@
-# NetGuard ARP Security Tool
+# ARP Network Blocker
 
-## Project Overview
+A small Linux desktop tool (Tkinter + Scapy) that scans your local network, lists the devices it finds, and lets you cut selected devices off by sending forged ARP replies that claim to be the gateway.
 
-NetGuard is a Python-based network security tool designed for monitoring network devices and managing ARP-based network interactions.
+> **Authorized use only.** ARP spoofing disrupts other people's connectivity. Run it only on a network you own or have written permission to test. The author takes no responsibility for misuse.
 
-The project demonstrates practical concepts in network security, packet analysis, and device communication using Python networking libraries.
+## What it does
 
----
+- Detects the active interface, gateway IP and subnet.
+- Scans the subnet with ARP requests and lists IP and MAC addresses.
+- "Block" starts a thread that keeps sending spoofed ARP replies to the selected device. "Unblock" stops it.
+- Remembers blocked devices in `blocked_devices.json`.
 
-## Objectives
+It is a learning project for how ARP works and why ARP spoofing is a real attack. It has no detection or protection features (for monitoring, see [netguard-secure-network-monitor](https://github.com/M1rwvn/netguard-secure-network-monitor)).
 
-- Understand ARP protocol behavior in local networks.
-- Monitor network devices and network activity.
-- Build a lightweight network security utility using Python.
-- Practice packet-level network analysis techniques.
+## Quick start
 
----
+Needs Linux, Python 3, Tk, and root (raw sockets).
 
-## Features
+```bash
+git clone https://github.com/M1rwvn/arp-network-blocker
+cd arp-network-blocker
+sudo apt install python3-tk
+pip install scapy
+sudo python3 wifi_manager.py
+```
 
-- Network device discovery.
-- ARP packet analysis.
-- Network monitoring capabilities.
-- Device information collection.
-- Security-focused network utilities.
-- Command-line based workflow.
+## Known limits
 
----
+- It only affects devices that accept unsolicited ARP replies. Networks with dynamic ARP inspection or static ARP entries are not affected.
+- It spoofs the gateway toward the target only, so it cuts the target off and does not intercept its traffic.
+- No tests and no measured results. Treat it as a demo.
+- `requirements.txt` lists a `tk` package that is not needed on Linux; install `python3-tk` from your package manager.
 
-## Technologies & Tools Used
+## Files
 
-### Programming Language
-- Python
+- `wifi_manager.py`: the whole application.
+- `DSP-brochore.pdf`: unrelated brochure kept from the original upload.
 
-### Networking
-- Scapy
-- ARP Protocol
-- Packet Analysis
+## License
 
-### Environment
-- Linux
-- Python Virtual Environment
-
----
-
-## How It Works
-
-The tool follows this workflow:
+MIT, see `LICENSE`.
